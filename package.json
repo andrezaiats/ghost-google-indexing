@@ -1,0 +1,12 @@
+{
+  "name": "ghost-google-indexing",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Lightweight sidecar that notifies Google Indexing API when Ghost content changes",
+  "main": "server.js",
+  "keywords": ["ghost", "google", "indexing", "seo", "webhook", "sidecar"],
+  "license": "MIT",
+  "dependencies": {
+    "google-auth-library": "^9.0.0"
+  }
+}
