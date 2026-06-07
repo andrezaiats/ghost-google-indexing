@@ -1,5 +1,7 @@
 # ghost-google-indexing
 
+![ghost-google-indexing](logo.webp)
+
 Lightweight sidecar that listens for [Ghost](https://ghost.org) webhook events and notifies the [Google Indexing API](https://developers.google.com/search/apis/indexing-api/v3/quickstart) to re-crawl changed URLs immediately, rather than waiting for Googlebot's natural crawl schedule.
 
 > **Note:** The Google Indexing API is officially documented for `JobPosting` and `BroadcastEvent` structured data. In practice, it triggers crawls for regular blog pages too (confirmed — Google returns HTTP 200 and pages get re-indexed), but there's no guarantee Google will honor this indefinitely. If it stops working, the fallback is sitemap-based discovery (which Ghost already handles).
