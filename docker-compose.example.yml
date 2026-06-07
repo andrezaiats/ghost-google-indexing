@@ -1,0 +1,18 @@
+services:
+  google-indexing:
+    build: .
+    container_name: ghost-google-indexing
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - PORT=2372
+      - SITE_URL=https://yourdomain.com
+      - WEBHOOK_SECRET=${GOOGLE_INDEXING_WEBHOOK_SECRET}
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/credentials.json
+    volumes:
+      - ./your-credentials.json:/app/credentials.json:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:2372/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
